@@ -1,0 +1,10 @@
+{
+  "name": "Shop Cafe & Bakehouse",
+  "shortName": "Shop",
+  "city": "Kano",
+  "storeId": "shop-donuts",
+  "orderPrefix": "ZC",
+  "mainColor": "#573525",
+  "accentColor": "#EE9042",
+  "darkColor": "#573525"
+}
