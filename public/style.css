@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chewy&family=Playfair+Display:wght@500;700&family=Barlow:wght@400;700;800&display=swap");
 /* TEMPLATE: admin colors */
-:root{--navy:#573525;--pink:#EE9042;--blush:#F7E8DC}
+:root{--navy:#325910;--pink:#FFFFFF;--blush:#F2F7EE}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--blush);color:var(--navy)}
+body{margin:0;font-family:Barlow,system-ui,sans-serif;background:var(--blush);color:var(--navy)}
 header{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw}
 header b{font-size:1.3rem}
 main,footer{max-width:1000px;margin:auto;padding:20px 5vw}
@@ -25,7 +25,7 @@ nav{display:flex;position:relative;background:#fff;overflow-x:auto}
 nav button{flex:1;background:none;color:var(--navy);border-radius:0}
 nav i{position:absolute;bottom:0;left:0;height:4px;width:25%;background:var(--pink);transition:transform .25s}
 .panel{background:#fff;border-radius:18px;padding:16px;margin-bottom:16px}
-svg{width:100%;height:auto;fill:var(--pink)}svg text{fill:var(--navy);font-size:11px}
+svg{width:100%;height:auto;fill:var(--navy)}svg text{fill:var(--navy);font-size:11px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .donut{display:block;width:110px;height:110px;border-radius:50%;border:34px solid var(--navy);box-shadow:0 0 0 8px var(--blush);margin-bottom:24px}
 main.wide{max-width:1200px}#app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
@@ -42,10 +42,46 @@ nav button{color:#fff;text-align:left;border-radius:10px}nav button.on{backgroun
 #sign:disabled{opacity:1}
 .flip{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
 .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;border:5px double #fff;font-size:2.4rem;letter-spacing:.12em;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 20px #0004}
-.front{background:#1f8a4c;color:#fff}.back{background:#a8261c;color:#fff;transform:rotateY(180deg)}
+.front{background:#325910;color:#fff}.back{background:#a8261c;color:#fff;transform:rotateY(180deg)}
 #sign[aria-checked=false] .flip{transform:rotateY(180deg)}
-body.closed{background:#0d0b0a;color:#f7e8dc}
-body.closed :is(.panel,.row,input,select,textarea,.card){background:#1d1916;color:#f7e8dc;border-color:#4a4039}
-body.closed :is(header,nav){background:#1d1916}body.closed nav button{color:#f7e8dc}body.closed nav button.on{color:#1d1916}
-body.closed svg text{fill:#f7e8dc}body.closed #door::before{border-color:#f7e8dc}
-body.staff :is(#bulk,[data-del]){display:none}
+body.closed{background:#14240a;color:#fff}
+body.closed :is(.panel,.row,input,select,textarea,.card){background:#1f3610;color:#fff;border-color:#4d7230}
+body.closed :is(header,nav){background:#1f3610}body.closed nav button{color:#fff}body.closed nav button.on{color:#1f3610}
+body.closed svg text{fill:#fff}body.closed #door::before{border-color:#fff}
+body.staff [data-del]{display:none}
+/* payment settings */
+.pay{max-width:560px}.pay label{display:block;font-weight:800;margin:14px 0 0}.pay fieldset{border:0;padding:0;margin:0}
+.pay .now{background:var(--blush);color:var(--navy);border-radius:10px;padding:10px 12px;white-space:pre-line}
+.peek{display:flex;gap:8px;align-items:center;font-weight:400}.peek input,.peek output{flex:1;min-width:0;overflow-wrap:anywhere}
+.pay>button{width:100%;margin-top:18px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pay .gates label{margin:0;border:2px solid var(--blush);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.gates input{position:absolute;opacity:0;width:1px}.gates img{height:34px;max-width:100%;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.gates label:has(:checked){border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}.gates label:has(:focus-visible){outline:3px solid var(--navy)}
+/* pictures, add many, customers, password box */
+.items{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.it{display:flex;flex-direction:column;align-items:center;width:110px;text-align:center}.it b{font-size:1.6rem}
+.pic{width:100px;height:100px;object-fit:contain;background:#fff;border:2px solid var(--blush);border-radius:12px}.pic.none{display:grid;place-items:center;font-size:.75rem;color:#325910}
+.prodname{display:flex;align-items:center;gap:12px;font-weight:800}
+#preview,.bprev{display:block;width:140px;height:140px;object-fit:contain;background:#fff;border-radius:12px;margin:6px 0}
+.box{border:2px solid var(--pink);border-radius:14px;padding:12px;margin:12px 0}#howmany{max-width:140px}
+.cust{align-items:flex-start}.cust>div{flex:1;min-width:0;overflow-wrap:anywhere}.past{border-top:1px dashed var(--pink);margin-top:8px;padding-top:8px}
+.pay fieldset:disabled{opacity:.5}
+#printarea{display:none}
+@media print{body>*{display:none!important}body>#printarea{display:block!important}body,body.closed{background:#fff;color:#000}#printarea .row{display:block;background:none;color:#000;border-bottom:2px solid #000;padding:10px 0}#printarea .pic{width:60px;height:60px}.it,.cust>div>b{break-inside:avoid}}
+header{border-bottom:5px solid var(--pink)}header b,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:.01em}
+/* outlines that were white on white */
+button.alt{border:2px solid var(--navy)}
+.panel,.past,.box{border-color:var(--navy)}
+.panel{border:2px solid #dbe8d1}
+.box{border:2px solid var(--navy)}
+.gates label:has(:checked){border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+:focus-visible{outline-color:#8bb85f}
+body.closed svg{fill:#fff}
+button,.btn,.sub,#cartbtn{font-family:Chewy,"Comic Sans MS",cursive!important;font-weight:400!important;letter-spacing:.03em}
+/* animations */
+@media(prefers-reduced-motion:no-preference){
+section:not([hidden])>*{animation:pop .45s ease-out backwards}
+.tiles .panel{transition:translate .2s,box-shadow .2s}.tiles .panel:hover{translate:0 -4px;box-shadow:0 8px 20px #0002}
+button{transition:scale .15s}button:hover:not(:disabled){scale:1.04}button:active:not(:disabled){scale:.93}
+@keyframes pop{from{opacity:0;translate:0 18px}}
+}
